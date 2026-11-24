@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[식당 이름]</title>
+  <meta name="description" content="[식당 이름] - 매일 정성으로 차리는 집밥 한 끼">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#about" class="logo">[식당 이름]</a>
+    <nav class="nav">
+      <a href="#about">소개</a>
+      <a href="#location">오시는길</a>
+      <a href="#menu">식단표</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. 소개 -->
+  <section id="about" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">[식당 이름]</h1>
+      <p class="hero-tagline">매일 정성으로 차리는 집밥 한 끼</p>
+      <p class="hero-desc">
+        매일 아침 장 본 재료로 그날의 밥상을 차립니다.<br>
+        자극적이지 않은 집밥 맛으로 든든한 점심을 준비해 드릴게요.
+      </p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-primary">이번 달 식단 보기</a>
+        <a href="tel:00000000000" class="btn btn-ghost">전화하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 오시는길 -->
+  <section id="location" class="section">
+    <div class="container">
+      <h2 class="section-title">오시는길</h2>
+
+      <div class="location-grid">
+        <div class="map-box">
+          <!-- 카카오맵 '지도 퍼가기' 코드를 이 자리에 붙여넣으세요 (README 참고) -->
+          <div class="map-placeholder">지도 영역</div>
+        </div>
+
+        <div class="location-info">
+          <dl class="info-list">
+            <div class="info-row">
+              <dt>주소</dt>
+              <dd>
+                <span id="address">[도로명 주소]</span>
+                <button type="button" class="btn-copy" id="copyAddress">복사</button>
+              </dd>
+            </div>
+            <div class="info-row">
+              <dt>전화</dt>
+              <dd><a href="tel:00000000000">[전화번호]</a></dd>
+            </div>
+            <div class="info-row">
+              <dt>영업시간</dt>
+              <dd>평일 11:00–14:00<br><span class="muted">주말 휴무</span></dd>
+            </div>
+            <div class="info-row">
+              <dt>교통</dt>
+              <dd>
+                <strong>지하철</strong> [○호선 ○○역 ○번 출구 도보 5분]<br>
+                <strong>버스</strong> [○○정류장 하차 – 간선 000, 지선 0000]
+              </dd>
+            </div>
+            <div class="info-row">
+              <dt>주차</dt>
+              <dd>[건물 뒤편 주차장 이용 가능 (1시간 무료)]</dd>
+            </div>
+          </dl>
+
+          <div class="map-buttons">
+            <a id="kakaoLink" class="btn btn-kakao" target="_blank" rel="noopener">카카오맵으로 보기</a>
+            <a id="naverLink" class="btn btn-naver" target="_blank" rel="noopener">네이버지도로 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 식단표 -->
+  <section id="menu" class="section section-menu">
+    <div class="container">
+      <div class="menu-head">
+        <button type="button" class="btn-month" id="prevMonth" aria-label="이전 달">‹</button>
+        <h2 class="section-title" id="menuTitle">식단표</h2>
+        <button type="button" class="btn-month" id="nextMonth" aria-label="다음 달">›</button>
+      </div>
+      <div class="menu-tools">
+        <button type="button" class="btn btn-outline" id="printBtn">인쇄하기</button>
+      </div>
+
+      <div id="menuBody"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>[식당 이름] · [도로명 주소] · [전화번호]</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
