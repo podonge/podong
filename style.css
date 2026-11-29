@@ -66,8 +66,8 @@ section { scroll-margin-top: var(--header-h); }
 /* 1. 소개 */
 .hero {
   min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: center; justify-content: center;
-  padding: calc(var(--header-h) + 40px) 24px 60px;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: calc(var(--header-h) + 40px) 16px 48px;
   text-align: center; color: #fff;
   /* 배경 사진: images/hero.jpg (같은 이름으로 덮어 올리면 바뀜) */
   background:
@@ -75,13 +75,26 @@ section { scroll-margin-top: var(--header-h); }
     url("images/hero.jpg") center / cover no-repeat,
     #4e3322;
 }
-.hero-content { max-width: 640px; }
+.hero-content { width: 100%; max-width: 1100px; }
 .hero-content { text-shadow: 0 2px 12px rgba(0,0,0,.45); }
 .hero-title { font-size: clamp(2.2rem, 8vw, 3.6rem); font-weight: 800; line-height: 1.2; }
 .hero-tagline { margin-top: 12px; font-size: clamp(1.1rem, 4vw, 1.4rem); font-weight: 600; }
 .hero-desc { margin-top: 20px; font-size: 1rem; opacity: .9; }
 .hero-note { margin-top: 12px; font-size: .88rem; opacity: .85; }
-.hero-buttons { margin-top: 32px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero-buttons { margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* 이번 주 식단표 (소개 화면 안) */
+.week-panel {
+  margin-top: 32px; padding: 16px;
+  background: rgba(255, 250, 243, .96); color: var(--ink);
+  border-radius: 18px; text-align: left; text-shadow: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+.week-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.week-head h2 { font-size: 1.25rem; }
+.week-panel .week-card { margin-bottom: 0; background: var(--card); }
+@media (min-width: 768px) { .week-panel { padding: 24px; } .menu-table { background: var(--card); } }
 
 /* 공통 섹션 */
 .section { padding: 72px 0; }
@@ -92,10 +105,9 @@ section { scroll-margin-top: var(--header-h); }
 .map-box {
   border-radius: 16px; overflow: hidden;
   background: var(--off-bg); border: 1px solid var(--line);
-  min-height: 300px;
 }
-.map-box iframe, .map-box .root_daum_roughmap { width: 100% !important; height: 100%; min-height: 300px; border: 0; display: block; }
-.map-placeholder { height: 300px; display: grid; place-items: center; color: var(--off-ink); }
+.map-box .root_daum_roughmap { width: 100% !important; }
+.map-box .root_daum_roughmap .wrap_map { height: 320px !important; }
 
 .location-info { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 20px 20px; }
 .info-row { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -110,19 +122,11 @@ section { scroll-margin-top: var(--header-h); }
 
 @media (min-width: 768px) {
   .location-grid { grid-template-columns: 3fr 2fr; }
-  .map-box, .map-placeholder { min-height: 440px; height: 100%; }
+  .map-box { align-self: start; }
+  .map-box .root_daum_roughmap .wrap_map { height: 420px !important; }
 }
 
 /* 3. 식단표 */
-.section-menu { background: var(--card); border-top: 1px solid var(--line); }
-.menu-head { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px; }
-.menu-head .section-title { margin: 0; }
-.btn-month {
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--bg);
-  font-size: 1.4rem; line-height: 1;
-}
-.menu-tools { display: flex; justify-content: flex-end; margin-bottom: 16px; }
 .menu-empty { text-align: center; color: var(--muted); padding: 48px 0; }
 
 .badge {
@@ -177,23 +181,19 @@ section { scroll-margin-top: var(--header-h); }
 
 /* 인쇄: A4 가로 한 장 */
 @media print {
-  @page { size: A4 landscape; margin: 7mm; }
+  @page { size: A4 landscape; margin: 10mm; }
   body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .header, .hero, #location, .footer, .btn-month, .menu-tools, .cards { display: none !important; }
-  .section { padding: 0; border: 0; }
-  .container { max-width: none; padding: 0; }
-  .menu-head { margin-bottom: 6mm; }
-  .section-title { font-size: 14pt; }
-  .menu-head { margin-bottom: 2mm !important; }
-  .menu-table { display: table !important; width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 7.5pt; }
-  .menu-table th, .menu-table td { border: 1px solid #bbb; padding: 1px 5px; vertical-align: top; }
+  .header, #location, .footer, .hero-title, .hero-tagline, .hero-desc, .hero-note, .hero-buttons, #printBtn, .cards { display: none !important; }
+  .hero { min-height: 0; padding: 0; background: none !important; color: var(--ink); display: block; }
+  .hero-content { max-width: none; text-shadow: none; }
+  .week-panel { margin: 0; padding: 0; box-shadow: none; background: none; }
+  .week-head { justify-content: center; margin-bottom: 5mm; }
+  .week-head h2 { font-size: 16pt; }
+  .menu-table { display: table !important; width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11pt; }
+  .menu-table th, .menu-table td { border: 1px solid #bbb; padding: 3mm; vertical-align: top; }
   .menu-table thead th { background: #f3eee8; }
-  .menu-table tbody th { width: 14mm; background: #f3eee8; }
-  .menu-table td { height: auto; }
-  .menu-table tr { break-inside: avoid; }
-  .menu-table .main, .menu-table .sides { font-size: inherit; line-height: 1.1; margin: 0; }
-  .menu-table .date { font-weight: 700; }
+  .menu-table .main, .menu-table .sides { font-size: inherit; line-height: 1.5; margin: 0; }
   .menu-table td.is-off { background: #eee; color: #999; }
-  .menu-table td.is-today { background: none; box-shadow: none; }
+  .menu-table td.is-today, .menu-table th.is-today { background: #f3eee8; box-shadow: none; color: inherit; }
   .badge { display: none; }
 }

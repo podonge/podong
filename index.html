@@ -15,8 +15,8 @@
     <a href="#about" class="logo">[식당 이름]</a>
     <nav class="nav">
       <a href="#about">소개</a>
-      <a href="#location">오시는길</a>
       <a href="#menu">식단표</a>
+      <a href="#location">오시는길</a>
     </nav>
   </div>
 </header>
@@ -33,8 +33,16 @@
       </p>
       <p class="hero-note">※ 메뉴는 사정상 바뀔 수 있습니다.</p>
       <div class="hero-buttons">
-        <a href="#menu" class="btn btn-primary">이번 주 식단 보기</a>
         <a href="tel:00000000000" class="btn btn-ghost">전화하기</a>
+      </div>
+
+      <!-- 이번 주 식단표 -->
+      <div id="menu" class="week-panel">
+        <div class="week-head">
+          <h2>이번 주 식단표</h2>
+          <button type="button" class="btn btn-outline" id="printBtn">인쇄하기</button>
+        </div>
+        <div id="menuBody"></div>
       </div>
     </div>
   </section>
@@ -46,8 +54,17 @@
 
       <div class="location-grid">
         <div class="map-box">
-          <!-- 카카오맵 '지도 퍼가기' 코드로 바꾸려면 아래 iframe을 지우고 붙여넣으세요 (README 참고) -->
-          <iframe src="https://maps.google.com/maps?q=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EC%99%80%EB%A3%A1%EB%A1%9C97%EA%B8%B8%209&hl=ko&z=17&output=embed" title="식당 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <!-- 카카오맵 지도퍼가기 -->
+          <div id="daumRoughmapContainer1795942732211" class="root_daum_roughmap root_daum_roughmap_landing"></div>
+          <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+          <script charset="UTF-8">
+            new daum.roughmap.Lander({
+              "timestamp" : "1795942732211",
+              "key" : "5ucehwbptnb",
+              "mapWidth" : "640",
+              "mapHeight" : "360"
+            }).render();
+          </script>
         </div>
 
         <div class="location-info">
@@ -89,19 +106,6 @@
     </div>
   </section>
 
-  <!-- 3. 식단표 -->
-  <section id="menu" class="section section-menu">
-    <div class="container">
-      <div class="menu-head">
-        <h2 class="section-title">이번 주 식단표</h2>
-      </div>
-      <div class="menu-tools">
-        <button type="button" class="btn btn-outline" id="printBtn">인쇄하기</button>
-      </div>
-
-      <div id="menuBody"></div>
-    </div>
-  </section>
 </main>
 
 <footer class="footer">
