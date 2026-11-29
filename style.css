@@ -142,6 +142,11 @@ section { scroll-margin-top: var(--header-h); }
 .day-row:first-of-type { border-top: 0; }
 .day-row .day { font-weight: 700; }
 .day-row .day small { display: block; font-weight: 400; color: var(--muted); }
+.main { font-weight: 600; }
+.main span, .sides span { display: block; }
+.day-row .badge { display: table; margin: 4px 0 0; }
+.sides { font-size: .92rem; line-height: 1.55; margin-top: 2px; }
+.is-off .main { font-weight: 400; }
 .day-row.is-today { background: var(--accent-soft); }
 .day-row.is-today .day { color: var(--accent); }
 .day-row.is-off { background: var(--off-bg); color: var(--off-ink); }
@@ -155,10 +160,10 @@ section { scroll-margin-top: var(--header-h); }
   .menu-table thead th { background: var(--bg); padding: 10px; font-size: .95rem; }
   .menu-table tbody th { width: 64px; background: var(--bg); font-size: .85rem; color: var(--muted); }
   .menu-table thead th:first-child { width: 64px; }
-  .menu-table td { vertical-align: top; padding: 8px 10px; height: 120px; }
+  .menu-table td { vertical-align: top; padding: 8px 10px; height: 110px; }
   .menu-table .date { font-weight: 700; display: block; margin-bottom: 2px; }
-  .menu-table ul { list-style: none; font-size: .85rem; line-height: 1.4; }
-  .menu-table li:first-child { color: var(--muted); }
+  .menu-table .main { font-size: .88rem; }
+  .menu-table .sides { font-size: .82rem; line-height: 1.5; color: #4a403a; }
   .menu-table td.is-today { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
   .menu-table td.is-today .date { color: var(--accent); }
   .menu-table td.is-off { background: var(--off-bg); color: var(--off-ink); }
@@ -170,22 +175,22 @@ section { scroll-margin-top: var(--header-h); }
 
 /* 인쇄: A4 가로 한 장 */
 @media print {
-  @page { size: A4 landscape; margin: 10mm; }
+  @page { size: A4 landscape; margin: 7mm; }
   body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .header, .hero, #location, .footer, .btn-month, .menu-tools, .cards { display: none !important; }
   .section { padding: 0; border: 0; }
   .container { max-width: none; padding: 0; }
   .menu-head { margin-bottom: 6mm; }
-  .section-title { font-size: 15pt; }
-  .menu-head { margin-bottom: 3mm !important; }
-  .menu-table { display: table !important; width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 8.5pt; }
-  .menu-table th, .menu-table td { border: 1px solid #bbb; padding: 2px 5px; vertical-align: top; }
+  .section-title { font-size: 14pt; }
+  .menu-head { margin-bottom: 2mm !important; }
+  .menu-table { display: table !important; width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 7.5pt; }
+  .menu-table th, .menu-table td { border: 1px solid #bbb; padding: 1px 5px; vertical-align: top; }
   .menu-table thead th { background: #f3eee8; }
   .menu-table tbody th { width: 14mm; background: #f3eee8; }
   .menu-table thead th:first-child { width: 14mm; }
   .menu-table td { height: auto; }
   .menu-table tr { break-inside: avoid; }
-  .menu-table ul { list-style: none; font-size: inherit; line-height: 1.3; }
+  .menu-table .main, .menu-table .sides { font-size: inherit; line-height: 1.1; margin: 0; }
   .menu-table .date { font-weight: 700; }
   .menu-table td.is-off { background: #eee; color: #999; }
   .menu-table td.is-today { background: none; box-shadow: none; }
