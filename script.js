@@ -75,6 +75,13 @@ function cellInfo(d) {
   };
 }
 
+// 첫 번째(국)는 굵게 한 줄, 나머지 반찬은 이어서 표시
+function itemsHTML(items) {
+  const line = (arr) => arr.map((it) => `<span>${esc(it)}</span>`).join(' ');
+  if (items.length <= 1) return `<p class="main">${line(items)}</p>`;
+  return `<p class="main">${line(items.slice(0, 1))}</p><p class="sides">${line(items.slice(1))}</p>`;
+}
+
 function render() {
   const { y, m } = view;
   document.getElementById('menuTitle').textContent = `${y}년 ${m + 1}월 식단표`;
@@ -106,7 +113,7 @@ function render() {
       table += `<td class="${cls(c)}">`;
       if (!c.out) {
         table += `<span class="date">${c.d.getDate()}${c.today ? todayBadge : ''}</span>`;
-        table += `<ul>${c.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>`;
+        table += itemsHTML(c.items);
       }
       table += '</td>';
     });
@@ -117,8 +124,8 @@ function render() {
       <h3>${i + 1}주차${current ? '<span class="badge">이번 주</span>' : ''}<span class="range">${m + 1}.${a.getDate()} – ${m + 1}.${b.getDate()}</span></h3>`;
     inMonth.forEach((c) => {
       cards += `<div class="day-row ${cls(c)}">
-        <div class="day">${DAY[c.d.getDay()]}<small>${m + 1}/${c.d.getDate()}</small></div>
-        <div>${c.items.length ? c.items.map(esc).join(' · ') : '<span class="muted">-</span>'}${c.today ? todayBadge : ''}</div>
+        <div class="day">${DAY[c.d.getDay()]}${c.today ? todayBadge : ''}<small>${m + 1}/${c.d.getDate()}</small></div>
+        <div>${c.items.length ? itemsHTML(c.items) : '<span class="muted">-</span>'}</div>
       </div>`;
     });
     cards += '</article>';
