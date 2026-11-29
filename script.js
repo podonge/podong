@@ -1,7 +1,9 @@
 // ===== 오시는길: 지도 링크 · 주소 복사 =====
-const address = document.getElementById('address').textContent.trim();
-document.getElementById('kakaoLink').href = 'https://map.kakao.com/link/search/' + encodeURIComponent(address);
-document.getElementById('naverLink').href = 'https://map.naver.com/p/search/' + encodeURIComponent(address);
+const addrEl = document.getElementById('address');
+const address = addrEl.textContent.trim(); // 복사용 (층수 포함)
+const query = encodeURIComponent(addrEl.dataset.search || address); // 지도 검색용
+document.getElementById('kakaoLink').href = 'https://map.kakao.com/link/search/' + query;
+document.getElementById('naverLink').href = 'https://map.naver.com/p/search/' + query;
 
 document.getElementById('copyAddress').addEventListener('click', async (e) => {
   const btn = e.currentTarget;
